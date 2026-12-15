@@ -317,6 +317,8 @@ static Hooks getGameHooks()
 
     // clang-format off
     Hooks hooks{
+        // Quick save and open-selected-object hotkeys on the strategic map
+        {(void*)fn.stratInterfKeyHandler, hookedKeyHandler, (void**)&originalKeyHandler},
         // Fix game crash in battles with summoners
         {CMidUnitApi::get().removeModifier, removeModifierHooked},
         // Fix unit transformation to include hp mods into current hp recalculation
